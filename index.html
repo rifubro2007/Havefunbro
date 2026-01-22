@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚠️ Alert</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:sans-serif;
+  background:black;
+  color:white;
+}
+
+.flash{
+  animation: flash 0.4s infinite;
+}
+
+@keyframes flash{
+  0%{background:red;}
+  50%{background:blue;}
+  100%{background:red;}
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+<button onclick="startSiren()">OPEN</button>
+
+<script>
+let audioCtx;
+let oscillator;
+let sirenInterval;
+
+function startSiren(){
+  document.body.classList.add("flash");
+
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  oscillator = audioCtx.createOscillator();
+  oscillator.type = "sawtooth"; // siren type sound
+  oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+  oscillator.connect(audioCtx.destination);
+  oscillator.start();
+
+  let up = true;
+  sirenInterval = setInterval(()=>{
+    oscillator.frequency.setValueAtTime(
+      up ? 1200 : 600,
+      audioCtx.currentTime
+    );
+    up = !up;
+  }, 400);
+}
+</script>
+
+</body>
+</html>
